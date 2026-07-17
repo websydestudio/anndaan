@@ -1,0 +1,171 @@
+/* ─────────────────────────────────────────────
+   Anndaan — Typography & Composition System
+   Inspired by editorial warmth, not SaaS templates
+───────────────────────────────────────────── */
+
+/* Two-font pairing:
+   DM Serif Display → hero/display headings (warmth, editorial)
+   Plus Jakarta Sans → all UI text (modern, readable, friendly)
+*/
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────── */
+:root {
+  --brand-green:    #2E7D32;
+  --brand-orange:   #F57C00;
+  --brand-bg:       #FAFAF7;
+  --brand-surface:  #FFFFFF;
+  --text-primary:   #1A1A1A;
+  --text-secondary: #6B6B6B;
+  --text-muted:     #A3A3A3;
+
+  /* Type scale */
+  --text-display:  clamp(2.5rem, 8vw, 3.5rem);  /* Hero headline  */
+  --text-title:    1.75rem;                       /* Page title     */
+  --text-heading:  1.125rem;                      /* Card heading   */
+  --text-body:     0.9375rem;                     /* Body text      */
+  --text-small:    0.8125rem;                     /* Captions       */
+  --text-label:    0.6875rem;                     /* Uppercase tags */
+
+  /* Spacing rhythm */
+  --space-xs: 0.375rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+}
+
+/* ── Base resets ───────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  background-color: var(--brand-bg);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  letter-spacing: -0.01em;
+}
+
+/* ── Font utility classes ──────────────────── */
+.font-display {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* ── Safe area + layout ────────────────────── */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.page-content {
+  padding-top: 68px;
+  padding-bottom: 80px;
+  min-height: 100dvh;
+}
+
+/* ── Food card ─────────────────────────────── */
+.food-card {
+  @apply bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.food-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px -4px rgba(0,0,0,0.10);
+}
+.food-card:active {
+  transform: scale(0.975);
+}
+
+/* ── Primary CTA ───────────────────────────── */
+.btn-donate {
+  @apply bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white rounded-xl
+         px-6 min-h-[52px] transition-all duration-150;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 12px rgba(245,124,0,0.35);
+}
+.btn-donate:hover {
+  box-shadow: 0 4px 20px rgba(245,124,0,0.45);
+}
+
+/* ── Reserve button ────────────────────────── */
+.btn-reserve {
+  @apply bg-green-700 hover:bg-green-800 active:bg-green-900 text-white rounded-xl
+         px-6 min-h-[52px] transition-all duration-150;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+  box-shadow: 0 2px 12px rgba(46,125,50,0.30);
+}
+
+/* ── Input field ───────────────────────────── */
+.input-field {
+  @apply w-full border border-gray-200 rounded-xl px-4 bg-white transition-all;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+.input-field:focus {
+  outline: none;
+  border-color: var(--brand-green);
+  box-shadow: 0 0 0 3px rgba(46,125,50,0.12);
+}
+.input-field::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Veg / Non-veg badges ──────────────────── */
+.badge-veg {
+  @apply inline-flex items-center gap-1 rounded-full bg-green-100 text-green-800 border border-green-200;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.6rem;
+}
+.badge-nonveg {
+  @apply inline-flex items-center gap-1 rounded-full bg-red-100 text-red-700 border border-red-200;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.2rem 0.6rem;
+}
+
+/* ── Spinner ───────────────────────────────── */
+.spinner {
+  @apply w-8 h-8 border-4 border-green-200 border-t-green-700 rounded-full animate-spin;
+}
+
+/* ── Page transitions ──────────────────────── */
+.page-enter {
+  animation: fadeSlideIn 0.22s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar        { width: 4px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #d1d5db; border-radius: 4px; }
